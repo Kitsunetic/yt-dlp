@@ -1497,7 +1497,7 @@ jwplayer("mediaplayer").setup({"abouttext":"Visit Indie DB","aboutlink":"http:\/
         # and address the BaseURL by byte ranges (e.g. chzzk.naver.com)
         with open('./test/testdata/mpd/byte_range_segments.mpd', encoding='utf-8') as f:
             formats = self.ie._parse_mpd_formats(
-                compat_etree_fromstring(f.read().encode()),
+                xml.etree.ElementTree.fromstring(f.read()),
                 mpd_base_url='https://example.com/', mpd_url='https://example.com/manifest.mpd')
         formats = {f['format_id']: f for f in formats}
 
